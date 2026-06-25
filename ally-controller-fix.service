@@ -1,0 +1,10 @@
+[Unit]
+Description=Fix Xbox Ally InputPlumber target
+After=inputplumber.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'sleep 15 && busctl call org.shadowblip.InputPlumber /org/shadowblip/InputPlumber/CompositeDevice0 org.shadowblip.Input.CompositeDevice SetTargetDevices as 1 xbox-elite'
+
+[Install]
+WantedBy=multi-user.target
